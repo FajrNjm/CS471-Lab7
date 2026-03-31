@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book List</title>
+</head>
+<body>
+    <h2>Search Results</h2>
+    
+    <ul>
+        {% for book in books %}
+            <li style="margin-bottom: 10px;">
+                <strong>Title:</strong> {{ book.title }} <br>
+                <strong>Author:</strong> {{ book.author }} <br>
+                <strong>ID:</strong> {{ book.id }}
+            </li>
+            <hr>
+        {% empty %}
+            <li>Sorry, no books match your search criteria.</li>
+        {% endfor %}
+    </ul>
+
+    <p>
+        <a href="{% url 'search_books' %}">Back to Search</a>
+    </p>
+</body>
+</html>
