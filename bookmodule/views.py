@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from .models import Book
 
 # Step 1: دالة توفير البيانات
 def __getBooksList():
@@ -29,11 +30,34 @@ def search_view(request):
             if contained: 
                 newBooks.append(item)
         
-        # نرسل النتائج لملف bookList.html كما هو مطلوب في الخطوة 3
+        
         return render(request, 'bookmodule/bookList.html', {'books': newBooks})
     
-    # في حالة الدخول العادي للصفحة
+    
     return render(request, 'bookmodule/search.html')
 
 def index(request):
     return render(request, 'bookmodule/index.html')
+
+
+
+
+# lab 7 عشان ما  انسى 
+def add_book_view(request):
+    mybook = Book(title='Continuous Delivery', author='J.Humble and D. Farley', price=150.0, edition=1)
+    mybook.save()
+    
+    return HttpResponse("the book added using Constructor")
+    
+
+def simple_query(request):
+    mybooks = Book.objects.filter(title__icontains='a') 
+    return render(request, 'bookmodule/bookList.html', {'books': mybooks})
+
+    
+def complex_query(request):
+    mybooks=books=Book.objects.filter(author__isnull = False).filter(title__icontains='a').filter(edition__gte = 2).exclude(price__lte = 100)[:10]
+    if len(mybooks)>=1:
+        return render(request, 'bookmodule/bookList.html', {'books':mybooks})
+    else:
+        return render(request, 'bookmodule/index.html')
